@@ -1,6 +1,7 @@
-# Assignment 1: Local Air Quality Analytics Pipeline
+# Assignment 1: Local Air Quality Analytics Pipeline for the USA
 
 **Course:** 18-787: Data Analytics  | **Duration**: 2 Weeks
+
 **Instructor:** Prof. Isaacs Stewart  
 
 ---
@@ -22,8 +23,8 @@ You are **not** writing all of your code in a single notebook cells. Your logic 
 ```text
 cmu_18787_assignment1_starter/
 ├── data/
-│   ├── raw/                 # Store raw JSON responses here (do not commit to git)
-│   ├── processed/           # Store cleaned CSVs here (intermediate steps)
+│   ├── raw/                 # Store raw JSON responses here
+│   ├── processed/           # Store cleaned CSVs
 │
 ├── src/                     # SOURCE CODE MODULES
 │   ├── __init__.py          # Makes src a Python package
