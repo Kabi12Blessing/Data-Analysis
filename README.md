@@ -1,165 +1,129 @@
-### The Starter Repo Structure
+# Assignment 1: Local Air Quality Analytics Pipeline
 
-clone the repository:
+**Course:** 18-787: Data Analytics  | **Duration**: 2 Weeks
+**Instructor:** Prof. Isaacs Stewart  
+
+---
+
+## 1. Overview
+**ExactAQ** is currently vetting candidates for a Data Analyst position. As part of this evaluation, you must build a production-grade analytics pipeline to identify active outdoor sensors within the Continental United States and extract high-fidelity historical data.
+
+You must:
+1.  **Extract** live data from the [PurpleAir API](https://develop.purpleair.com) (handling rate limits and costs).
+2.  **Clean** the data using industry-standard formulas (Barkjohn correction, Channel A/B validation).
+3.  **Store** the results in a dockerized **TimescaleDB** (PostgreSQL extension for time-series).
+4.  **Forecast** future air quality using Machine Learning.
+
+---
+
+## 2. Project Structure
+You are **not** writing all of your code in a single notebook cells. Your logic must be modular, defined in the `src/` directory, and imported into `main.ipynb` for execution and storytelling.
 
 ```text
 cmu_18787_assignment1_starter/
 ├── data/
-│   ├── raw/                 
-│   ├── processed/           
-│   └── references/          
-├── src/
-│   ├── __init__.py
-│   ├── ingestion.py         
-│   ├── cleaning.py         
-│   ├── database.py         
-│   └── analytics.py        
+│   ├── raw/                 # Store raw JSON responses here (do not commit to git)
+│   ├── processed/           # Store cleaned CSVs here (intermediate steps)
+│
+├── src/                     # SOURCE CODE MODULES
+│   ├── __init__.py          # Makes src a Python package
+│   ├── ingestion.py         # API interactions.
+│   ├── cleaning.py          # QA/QC logic.
+│   ├── database.py          # Database Engineering.
+│   ├── analytics.py         # Statistical tests.
+│   └── forecasting.py       # ML Models.
+│
 ├── sql/
-│   └── schema.sql          
-├── notebooks/
-│   └── final_report.ipynb   
-├── docker-compose.yml       
-├── requirements.txt        
-└── README.md                
+│   └── schema.sql           # SQL DDL.
+│
+├── main.ipynb               # THE ORCHESTRATOR. Run this notebook to execute the pipeline step-by-step and visualize results.
+├── docker-compose.yml       # Infrastructure as Code. Defines the PostgreSQL + TimescaleDB container service.
+├── requirements.txt         # Python dependencies.
+└── README.md                # This documentation.
 
 ```
 
 ---
 
-## Submission process:
+## 3. Setup & Installation
 
+### Step 1: Clone and Environment
+
+Clone the repository and create a virtual environment to keep your dependencies clean.
+
+### Step 2: Database Setup (Docker - REQUIRED)
+
+To ensure a consistent environment across all operating systems (Mac/Windows/Linux), we use **Docker**. You do **not** need to install PostgreSQL locally.
+
+1. **Install Docker Desktop:** [Download here](https://www.docker.com/products/docker-desktop/).
+2. **Spin up the database:**
+```bash
+docker-compose up -d
+
+```
+
+3. **Verify it is running:**
+```bash
+docker ps
+
+```
+
+### Step 3: API Credentials
+
+1. Create a file named `.env` in the root directory. (commit it to git)
+2. To help us run your codes, please provide your PurpleAir API Read Key.
+
+---
+
+## 4. Usage Guide (The Pipeline)
+
+Open `main.ipynb`. This notebook calls the functions defined in `src/`.
+This assignment has 5 milestones (20% each). 
+
+### Milestone 1: Ingestion
+
+* **Module:** `src/ingestion.py`
+* **TODO:** Fetches sensor metadata for the US Bounding Box and selects 1 representative sensor per region. You selected 1 sensor per region. What criteria did you use?.
+
+* **WARNING:** The API call to fetch history for Jan–June 2025 costs ~303,000 points. **Do not put this inside an infinite loop.** Test your code on **one** sensor for **one** day before running the full extraction.
+
+### Milestone 2: Cleaning
+
+* **Module:** `src/cleaning.py`
+  * **TODO:**
+    1. You discarded data where Channel A and Channel B disagreed by >70%. What are the risks of this aggressive filtering? Did you notice a pattern in where or when these disagreements occurred (e.g., specific regions, wildfire, high humidity events)?
+
+    2. For one sensor, plot the distribution of relative differences between Channel A and B. At what PM2.5 ranges do disagreements spike? Why do you think this happens physically?
+
+    3. Explain your strategy for handling UTC-to-Local conversion across different state lines. Why is storing data in UTC and converting at the View layer generally preferred over storing in Local Time? What goes wrong if DST is ignored.
+
+### Milestone 3: Storage
+
+* **Module:** `src/database.py` & `sql/schema.sql`
+  * **TODO:** Creates the hypertable in the Docker container and bulk-inserts the cleaned Pandas DataFrame. You used a specialized time-series database. Explain specifically why a standard Relational Database (like vanilla PostgreSQL) or a NoSQL store (like MongoDB) would struggle with this specific dataset if we scaled from 10 sensors to 100,000 sensors. You used TimescaleDB and Hypertables instead of a standard PostgreSQL table. Defend this architectural choice. Explain the concept of "Chunking" and why it matters for time-series performance. List **3 critical assumptions** you made during the pipeline design, discuss the risk if these assumptions are wrong.
+
+### Milestone 4: Visualization
+
+* **Module:** `src/analytics.py`
+  * **TODO:** Plots must be observed in the notebook. Interpret the results.
+### Milestone 5: Forecasting
+
+* **Module:** `src/forecasting.py`
+  * **TODO:** Trains a model (XGBoost/LSTM/TimeGPT (optional)) on Jan–June data to predict July–August 2025. Explain exactly how you prevented data leakage when forecasting July–August. Identify one common leakage mistake that would artificially inflate performance.
+
+---
+
+## 5. Submission Guidelines
 - **Clone + rename repo**: rename `cmu_18787_Assignment_1` → `cmu_18787_Assignment_1_<andrewId>` (example: `cmu_18787_Assignment_1_sisaacs`).
 - **Make it private** and add these GitHub users as collaborators:
   - Phanuel Ndikumana (`phanuelnd`)
-  - Mukama Francoise (`mukama`)
+  - Mukama Francois (`MUKAMAFrancois`)
   - Simon Peter Ndizihiwe (`nomiso`)
   - Shedrack Eze (`eze`)
   - Isaacs Stewart (`stewarti`)
 - **Two-phase submission**:
   - **Phase 1**: submit your **private GitHub repo URL** on Canvas (**due 3 days after assignment release**).
-  - **Phase 2**: submit your **PDF report** on the final deadline.
+  - **Phase 2**: submit your **PDF report** on the final deadline. Minimum 6 pages, Maximum 9 pages.
 - **Hard cutoff**: no commits are allowed after the deadline.
 
 
-
-# Assignment 1: Urban Air Quality Analytics Pipeline
-
-**Course:** 18-787: Data Analytics | **Duration:** 2 Weeks  
-**Topic:** Data Engineering, Time-Series Storage, and Statistical Validation
-
-## The Scenario
-
-You are a Data Engineer at **ExactAQ**. The CTO needs to validate if low-cost sensors (PurpleAir) can reliably replace expensive government stations (AirNow) in urban environments.
-
-You have **14 days** to build a pipeline that ingests, cleans, stores, and validates air quality data for **Pittsburgh, PA**.
-
-##  Prerequisites
-
-1. **Docker:** A working `docker-compose.yml` is provided. Run `docker-compose up -d` to spin up PostgreSQL (with TimescaleDB) and pgAdmin.
-2. **Data Scope:**
-* **Time Window:** Any 30 consecutive days in 2024–2025”.
-* **Sensors:** You must programmatically identify and fetch data for the **5 PurpleAir sensors** closest to the Carnegie Mellon University campus (Zip: 15213).
-* **Ground Truth:** Fetch hourly data for the **Pittsburgh (eval)** area from the US AirNow API.
-
----
-
-## The 5 Milestones (20% Each)
-
-### Question 1: Data Ingestion (`src/ingestion.py`)
-
-**Goal:** Write a script to fetch data without crashing.
-
-* **Task:** Retrieve the 30-day history for your 5 sensors.
-* **Requirement A (Rate Limits):** You must implement "Exponential Backoff." If the API returns a `429` or `500` error, your script must sleep (e.g., 2s, 4s, 8s) and retry rather than crashing.
-* **Requirement B (Raw Storage):** Save the raw API responses as JSON files in `data/raw/`.
-* **Deliverable:** Your Python script and a screenshot of your `data/raw` folder populated with files.
-
-### Question 2: Quality Assurance & Cleaning (`src/cleaning.py`)
-
-**Goal:** Convert noisy sensor signals into trusted measurements.
-
-* **Task:** Load your raw JSONs into Pandas and implement the following logic:
-1. **Channel Check:** PurpleAir sensors have two laser counters (A and B). Discard any timestamp where the difference between A and B is **> 70% unless justified otherwise** (confidence check).
-2. **Outlier Removal:** Remove physically impossible values (e.g., Temperature > 100°C, PM2.5 < 0).
-3. **Time Standardization:** Convert all UTC timestamps to **America/New_York** time.
-
-
-* **Deliverable:** A function `clean_data(df)` and a short block comment explaining how many rows were dropped and why.
-
-### Question 3: Time-Series Database (`src/database.py`)
-
-**Goal:** Design a schema and load data into a production-grade SQL engine.
-
-* **Task:**
-1. **Schema Design:** Write a `schema.sql` file to create a table optimized for time-series. You must use the TimescaleDB `create_hypertable()` command on your time column.
-2. **Bulk Loading:** Write a Python script (using `SQLAlchemy` or `psycopg2`) to insert your cleaned data into the database.
-
-
-* **Deliverable:** A screenshot of a SQL query running in pgAdmin as well as description of the schema in the report.
-
-### Question 4: Statistical Validation (`src/analytics.py`)
-
-**Goal:** Prove the reliability of the data.
-
-* **Task:**
-1. **The Join:** Query your database to join PurpleAir data with the AirNow (Ground Truth) data on the nearest hour.
-2. **The Comparison:** Calculate the **RMSE (Root Mean Square Error)** and **Bias** between the PurpleAir sensors and the AirNow station.
-3. **The Physics Correction:** Use the EPA linear PM2.5 correction for PurpleAir sensors documented in the references folder. and recalculate the RMSE. Does error decrease?
-
-
-* **Deliverable:** A table showing RMSE before and after correction.
-
-### Question 5: The Executive Report (PDF)
-
-**Goal:** Synthesize your technical findings into a professional engineering defense.
-
-* **Format:** A single PDF document.
-* **Length:** Minimum 5 pages, Maximum 8 pages.
-* **Tools:** Ideally written in **LaTeX**. (We recommend using [Overleaf](https://www.overleaf.com/) for professional formatting).
-* **Strict Rule:** Any claim made in the report without a supporting graph, metric, or SQL query snippet will receive **zero credit** for that section.
-
-**Task:** Your report must include the following five sections:
-
-#### 1. Data Quality Forensics
-
-* **The Audit:** What specific percentage of the raw data did you discard in Phase 2?
-* **The "Ghost" Analysis:** Analyze the timestamps where the "70% Channel Confidence" rule was triggered. Did these errors happen randomly, or did specific sensors fail at specific times of day?
-* **Required Evidence:**
-  * A **"Sensor Health Heatmap"** (Time on X-axis, Sensor ID on Y-axis, Color = Error Flag).
-* **Hypothesis:** Provide a physical explanation for why Channel A and B might disagree (e.g., condensation, spider webs, sensor age).
-
-#### 2. The Physics of Correction (Barkjohn Analysis)
-
-* **The Analysis:** You applied the EPA Barkjohn correction formula. Quantify the exact impact of Humidity on the Raw PM2.5 readings.
-* **Required Evidence:**
-  * A **Scatter Plot:** X-axis = Relative Humidity, Y-axis = (Raw PM2.5 - AirNow Ground Truth).
-* **Interpretation:** Does the error increase linearly with humidity? At what humidity threshold (? ?) does the low-cost sensor become unreliable without correction?
-
-#### 3. Database Architecture & Assumptions
-
-* **The Defense:** You used TimescaleDB and Hypertables instead of a standard PostgreSQL table. Defend this architectural choice. Explain the concept of "Chunking" and why it matters for time-series performance.
-* **The Assumptions:** List **3 critical assumptions** you made during the pipeline design (e.g., *"I assumed the AirNow station never has downtime"* or *"I assumed the sensor clock is perfectly synced to UTC"*). Discuss the risk if these assumptions are wrong.
-
-#### 4. The "Ground Truth" Critique
-
-* **The Problem:** You calculated RMSE against the US AirNow station. However, the AirNow station is located kilometers away from your PurpleAir sensors.
-* **Required Evidence:**
-  * Calculate the **Haversine Distance** between your 5 PurpleAir sensors and the AirNow station.
-* **Discussion:** Discuss the **Spatial Error** introduced by this distance. If the RMSE is high, is the sensor bad, or is the pollution just different 5km away? Use wind direction or topography (from your own research) to support your argument.
-
-#### 5. Operational Recommendation (Go/No-Go)
-
-* **The Verdict:** ExactAQ has a budget to deploy 50 more sensors. Based on your 30-day analysis, is the PurpleAir hardware reliable enough for official city monitoring?
-* **Required Evidence:**
-  * **Data Availability Metric:** .
-* **Final Decision:** Provide a clear **YES** or **NO**. You may include a strict condition (e.g., *"Yes, but only if humidity is < 90%"*).
-
----
-
-## Bonus (Optional, +10%)
-
-**NASA Validation:** Download **AERONET** AOD (Aerosol Optical Depth) data for Pittsburgh. Perform a correlation analysis between Satellite AOD and Ground PM2.5. Note: This requires non-trivial data cleaning.
-
-Partial implementations with correct assumptions, clean design, and clear reasoning will receive substantial credit.
-
----
