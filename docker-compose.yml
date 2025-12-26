@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    container_name: cmu_db
+    environment:
+      - POSTGRES_PASSWORD=cmu_data_analytics
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=airquality
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: cmu_gui
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=student@cmu.edu
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - timescaledb
+
+volumes:
+  db_data:
