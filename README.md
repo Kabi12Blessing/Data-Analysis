@@ -119,8 +119,8 @@ This assignment has 5 milestones (20% each).
 - **Make it private** and add these GitHub users as collaborators:
   - Phanuel Ndikumana (`phanuelnd`)
   - Mukama Francois (`MUKAMAFrancois`)
-  - Simon Peter Ndizihiwe (`nomiso`)
-  - Shedrack Eze (`eze`)
+  - Simon Peter Ndizihiwe (`ndizihiwesimon`)
+  - Shedrack Eze (`Shedrackeze002`)
   - Isaacs Stewart (`stewarti`)
 - **Two-phase submission**:
   - **Phase 1**: submit your **private GitHub repo URL** on Canvas (**due 3 days after assignment release**).
