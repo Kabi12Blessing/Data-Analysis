@@ -119,7 +119,7 @@ This assignment has 5 milestones (20% each).
 - **Make it private** and add these GitHub users as collaborators:
   - Phanuel Ndikumana (`phanuelnd`)
   - Mukama Francois (`MUKAMAFrancois`)
-  - Simon Peter Ndizihiwe (`ndizihiwesimon`)
+  - Simon Pierre Ndizihiwe (`ndizihiwesimon`)
   - Shedrack Eze (`Shedrackeze002`)
   - Isaacs Stewart (`stewarti`)
 - **Two-phase submission**:
