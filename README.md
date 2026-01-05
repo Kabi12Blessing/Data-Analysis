@@ -86,52 +86,94 @@ cmu_18787_assignment1_starter/
 │       Defines database schemas if a relational or time-series
 │       database.
 │
-├── main.ipynb
-│   The primary orchestration notebook.
-│   This notebook should call functions from src/,
-│   run the pipeline step by step, and generate figures used in the report
-│
-├── requirements.txt
-│   Lists all Python dependencies required to run the pipeline
-│
-└── README.md
-    This file
+├── main.ipynb               # THE ORCHESTRATOR. Run this notebook to execute the pipeline step-by-step and visualize results.
+├── docker-compose.yml       # Infrastructure as Code. Defines the PostgreSQL + TimescaleDB container service.
+├── requirements.txt         # Python dependencies.
+└── README.md                # This documentation.
+
 ```
 
+---
 
-## 5. How to Use This Repository
+## 3. Setup & Installation
 
-You should not write all of your logic directly inside `main.ipynb`. Instead:
+### Step 1: Clone and Environment
 
-* Implement reusable logic inside the `src/` modules
-* Use `main.ipynb` to:
+Clone the repository and create a virtual environment to keep your dependencies clean.
 
-  * Call those functions
-  * Show intermediate results
-  * Generate plots and tables
-  * Provide minimal narrative context
+### Step 2: Database Setup (Docker - REQUIRED)
 
+To ensure a consistent environment across all operating systems (Mac/Windows/Linux), we use **Docker**. You do **not** need to install PostgreSQL locally.
 
-## 6. API Keys and Configuration
+1. **Install Docker Desktop:** [Download here](https://www.docker.com/products/docker-desktop/).
+2. **Spin up the database:**
+```bash
+docker-compose up -d
 
-You will need a PurpleAir API Read Key to retrieve sensor data.
+```
 
-Create a `.env` file in the project root containing your API key. This file will be used during grading to run your code. Do not hard-code API keys inside scripts or notebooks.
+3. **Verify it is running:**
+```bash
+docker ps
 
-## 7. Reproducibility Expectations
+```
 
-Your submission should be runnable from a clean environment using only:
+### Step 3: API Credentials
 
-* The files included in your ZIP submission
-* The datasets provided on Canvas
-* A valid PurpleAir API key
+1. Create a file named `.env` in the root directory. (commit it to git)
+2. To help us run your codes, please provide your PurpleAir API Read Key.
 
-If graders cannot reproduce your results by running your code, points may be deducted even if the final figures appear correct.
+---
 
-## 8. Final Notes
+## 4. Usage Guide (The Pipeline)
 
-This assignment emphasizes **data reasoning and methodological rigor**, not just code execution. Design decisions, assumptions, and limitations should be clearly explained in your PDF report.
+Open `main.ipynb`. This notebook calls the functions defined in `src/`.
+This assignment has 5 milestones (20% each). 
 
-If a step in the analysis requires an assumption, you should state it explicitly and discuss its implications.
+### Milestone 1: Ingestion
+
+* **Module:** `src/ingestion.py`
+* **TODO:** Fetches sensor metadata for the US Bounding Box and selects 1 representative sensor per region. You selected 1 sensor per region. What criteria did you use?.
+
+* **WARNING:** The API call to fetch history for Jan–June 2025 costs ~303,000 points. **Do not put this inside an infinite loop.** Test your code on **one** sensor for **one** day before running the full extraction.
+
+### Milestone 2: Cleaning
+
+* **Module:** `src/cleaning.py`
+  * **TODO:**
+    1. You discarded data where Channel A and Channel B disagreed by >70%. What are the risks of this aggressive filtering? Did you notice a pattern in where or when these disagreements occurred (e.g., specific regions, wildfire, high humidity events)?
+
+    2. For one sensor, plot the distribution of relative differences between Channel A and B. At what PM2.5 ranges do disagreements spike? Why do you think this happens physically?
+
+    3. Explain your strategy for handling UTC-to-Local conversion across different state lines. Why is storing data in UTC and converting at the View layer generally preferred over storing in Local Time? What goes wrong if DST is ignored.
+
+### Milestone 3: Storage
+
+* **Module:** `src/database.py` & `sql/schema.sql`
+  * **TODO:** Creates the hypertable in the Docker container and bulk-inserts the cleaned Pandas DataFrame. You used a specialized time-series database. Explain specifically why a standard Relational Database (like vanilla PostgreSQL) or a NoSQL store (like MongoDB) would struggle with this specific dataset if we scaled from 10 sensors to 100,000 sensors. You used TimescaleDB and Hypertables instead of a standard PostgreSQL table. Defend this architectural choice. Explain the concept of "Chunking" and why it matters for time-series performance. List **3 critical assumptions** you made during the pipeline design, discuss the risk if these assumptions are wrong.
+
+### Milestone 4: Visualization
+
+* **Module:** `src/analytics.py`
+  * **TODO:** Plots must be observed in the notebook. Interpret the results.
+### Milestone 5: Forecasting
+
+* **Module:** `src/forecasting.py`
+  * **TODO:** Trains a model (XGBoost/LSTM/TimeGPT (optional)) on Jan–June data to predict July–August 2025. Explain exactly how you prevented data leakage when forecasting July–August. Identify one common leakage mistake that would artificially inflate performance.
+
+---
+
+## 5. Submission Guidelines
+- **Clone + rename repo**: rename `cmu_18787_Assignment_1` → `cmu_18787_Assignment_1_<andrewId>` (example: `cmu_18787_Assignment_1_sisaacs`).
+- **Make it private** and add these GitHub users as collaborators:
+  - Phanuel Ndikumana (`phanuelnd`)
+  - Mukama Francois (`MUKAMAFrancois`)
+  - Simon Peter Ndizihiwe (`nomiso`)
+  - Shedrack Eze (`eze`)
+  - Isaacs Stewart (`stewarti`)
+- **Two-phase submission**:
+  - **Phase 1**: submit your **private GitHub repo URL** on Canvas (**due 3 days after assignment release**).
+  - **Phase 2**: submit your **PDF report** on the final deadline. Minimum 6 pages, Maximum 9 pages.
+- **Hard cutoff**: no commits are allowed after the deadline.
 
 
