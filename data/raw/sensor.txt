@@ -1,0 +1,11 @@
+Region	Location Name	Sensor Index (ID)
+Central	DTLA (Fashion Dist)	90403
+Central	DTLA (Skid Row area)	246199
+Central	DTLA (Arts District)	94397
+Valley	Pasadena (Central)	256389
+Valley	Pasadena (South)	80807
+Valley	Pasadena (East)	268830
+Coast	Long Beach (Port)	263823
+Coast	Long Beach (North)	31533
+Coast	Long Beach (East)	157683
+EJ Focus	Compton	116773
