@@ -4,9 +4,8 @@
 **Instructor:** Prof. Stewart Isaacs
 **Duration:** 2 Weeks
 
-This repository is intended to support **modular, production-style development**. Code organization, clarity, and reproducibility are part of the evaluation.
-
 ## 1. What You Are Building
+
 The goal of this assignment is to analyze PM₂.₅ air quality in Los Angeles County using PurpleAir sensor data and to estimate population-weighted exposure using U.S. Census demographic information.
 
 You are required to:
@@ -19,13 +18,15 @@ You are required to:
 
 All analysis results, figures, and interpretations must be documented in a **separate PDF report** submitted on Canvas.
 
+
+
 ## 2. Submission Overview
 
 You will submit **two separate items**:
 
 1. **A ZIP file** containing:
 
-   * All code
+   * All code files
    * All configuration files
    * Any intermediate outputs required to reproduce your results
 
@@ -74,7 +75,7 @@ cmu_18787_assignment1_starter/
 │   │   bias correction, timestamp handling, and sensor health checks
 │   │
 │   ├── database.py
-│   │   storage and data handling utilities
+│   │   Optional storage and data handling utilities, if used
 │   │
 │   └── analytics.py
 │       Performs validation against AirNow monitors,
@@ -84,96 +85,64 @@ cmu_18787_assignment1_starter/
 ├── sql/
 │   └── schema.sql
 │       Defines database schemas if a relational or time-series
-│       database.
+│       database is used as part of the pipeline
 │
-├── main.ipynb               # THE ORCHESTRATOR. Run this notebook to execute the pipeline step-by-step and visualize results.
-├── docker-compose.yml       # Infrastructure as Code. Defines the PostgreSQL + TimescaleDB container service.
-├── requirements.txt         # Python dependencies.
-└── README.md                # This documentation.
-
+├── <your AndrewID>_DA_Assignment1.ipynb
+│   The primary orchestration notebook.
+│   This notebook should call functions from src/,
+│   run the pipeline step by step, and generate figures used in the report
+│
+├── requirements.txt
+│   Lists all Python dependencies required to run the pipeline
+│
+└── README.md
+    This file
 ```
 
----
 
-## 3. Setup & Installation
+## 5. How to Use This Repository
 
-### Step 1: Clone and Environment
+You should not write all of your logic directly inside `<your AndrewID>_DA_Assignment1.ipynb`. Instead:
 
-Clone the repository and create a virtual environment to keep your dependencies clean.
+* Implement reusable logic inside the `src/` modules
+* Use `<your AndrewID>_DA_Assignment1.ipynb` to:
 
-### Step 2: Database Setup (Docker - REQUIRED)
+  * Call those functions
+  * Show intermediate results
+  * Generate plots and tables
+  * Provide minimal narrative context
 
-To ensure a consistent environment across all operating systems (Mac/Windows/Linux), we use **Docker**. You do **not** need to install PostgreSQL locally.
 
-1. **Install Docker Desktop:** [Download here](https://www.docker.com/products/docker-desktop/).
-2. **Spin up the database:**
-```bash
-docker-compose up -d
+## 6. API Keys and Configuration
 
-```
+You will need a PurpleAir API Read Key to retrieve sensor data.
 
-3. **Verify it is running:**
-```bash
-docker ps
+Create a `.env` file in the project root containing your API key. This file will be used during grading to run your code. Do not hard-code API keys inside scripts or notebooks.
 
-```
+### Database Environment (Docker)
 
-### Step 3: API Credentials
+A Docker configuration is provided to ensure a consistent PostgreSQL + TimescaleDB environment across systems. You are expected to use this environment when implementing the database and SQL components of the assignment.
 
-1. Create a file named `.env` in the root directory. (commit it to git)
-2. To help us run your codes, please provide your PurpleAir API Read Key.
+After connecting to the database, you must enable the TimescaleDB extension using:
+CREATE EXTENSION IF NOT EXISTS timescaledb;
 
----
 
-## 4. Usage Guide (The Pipeline)
 
-Open `main.ipynb`. This notebook calls the functions defined in `src/`.
-This assignment has 5 milestones (20% each). 
+## 7. Reproducibility Expectations
 
-### Milestone 1: Ingestion
+Your submission should be runnable from a clean environment using only:
 
-* **Module:** `src/ingestion.py`
-* **TODO:** Fetches sensor metadata for the US Bounding Box and selects 1 representative sensor per region. You selected 1 sensor per region. What criteria did you use?.
+* The files included in your ZIP submission
+* The datasets provided on Canvas
+* A valid PurpleAir API key
 
-* **WARNING:** The API call to fetch history for Jan–June 2025 costs ~303,000 points. **Do not put this inside an infinite loop.** Test your code on **one** sensor for **one** day before running the full extraction.
+If graders cannot reproduce your results by running your code, points may be deducted even if the final figures appear correct. Do not re-download external datasets; include only datasets provided on Canvas or generated by your own pipeline.
 
-### Milestone 2: Cleaning
 
-* **Module:** `src/cleaning.py`
-  * **TODO:**
-    1. You discarded data where Channel A and Channel B disagreed by >70%. What are the risks of this aggressive filtering? Did you notice a pattern in where or when these disagreements occurred (e.g., specific regions, wildfire, high humidity events)?
+## 8. Final Notes
 
-    2. For one sensor, plot the distribution of relative differences between Channel A and B. At what PM2.5 ranges do disagreements spike? Why do you think this happens physically?
+This assignment emphasizes **data reasoning and methodological rigor**, not just code execution. Design decisions, assumptions, and limitations should be clearly explained in your PDF report.
 
-    3. Explain your strategy for handling UTC-to-Local conversion across different state lines. Why is storing data in UTC and converting at the View layer generally preferred over storing in Local Time? What goes wrong if DST is ignored.
-
-### Milestone 3: Storage
-
-* **Module:** `src/database.py` & `sql/schema.sql`
-  * **TODO:** Creates the hypertable in the Docker container and bulk-inserts the cleaned Pandas DataFrame. You used a specialized time-series database. Explain specifically why a standard Relational Database (like vanilla PostgreSQL) or a NoSQL store (like MongoDB) would struggle with this specific dataset if we scaled from 10 sensors to 100,000 sensors. You used TimescaleDB and Hypertables instead of a standard PostgreSQL table. Defend this architectural choice. Explain the concept of "Chunking" and why it matters for time-series performance. List **3 critical assumptions** you made during the pipeline design, discuss the risk if these assumptions are wrong.
-
-### Milestone 4: Visualization
-
-* **Module:** `src/analytics.py`
-  * **TODO:** Plots must be observed in the notebook. Interpret the results.
-### Milestone 5: Forecasting
-
-* **Module:** `src/forecasting.py`
-  * **TODO:** Trains a model (XGBoost/LSTM/TimeGPT (optional)) on Jan–June data to predict July–August 2025. Explain exactly how you prevented data leakage when forecasting July–August. Identify one common leakage mistake that would artificially inflate performance.
-
----
-
-## 5. Submission Guidelines
-- **Clone + rename repo**: rename `cmu_18787_Assignment_1` → `cmu_18787_Assignment_1_<andrewId>` (example: `cmu_18787_Assignment_1_sisaacs`).
-- **Make it private** and add these GitHub users as collaborators:
-  - Phanuel Ndikumana (`phanuelnd`)
-  - Mukama Francois (`MUKAMAFrancois`)
-  - Simon Peter Ndizihiwe (`nomiso`)
-  - Shedrack Eze (`eze`)
-  - Isaacs Stewart (`stewarti`)
-- **Two-phase submission**:
-  - **Phase 1**: submit your **private GitHub repo URL** on Canvas (**due 3 days after assignment release**).
-  - **Phase 2**: submit your **PDF report** on the final deadline. Minimum 6 pages, Maximum 9 pages.
-- **Hard cutoff**: no commits are allowed after the deadline.
+If a step in the analysis requires an assumption, you should state it explicitly and discuss its implications.
 
 
