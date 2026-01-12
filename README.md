@@ -14,7 +14,7 @@ You are required to:
 * Apply **quality control and bias correction** to raw sensor measurements.
 * Validate corrected measurements against **reference-grade AirNow monitors**.
 * Map sensors to Census Block Groups using the **Census Geocoder API**.
-* Integrate **ACS 2019-2023 demographic data** to compute population-weighted exposure.
+* Integrate **ACS 2019-2023 demographic data** using `pandas` to compute population-weighted exposure.
 * Interpret exposure disparities in a policy-relevant context.
 
 All analysis results, figures, and interpretations must be documented in a **separate PDF report** submitted on Canvas.
@@ -35,16 +35,16 @@ You will submit **two separate items**:
 
 ## 3. Data Sources
 
-### APIs
+### APIs (Student Implemented)
 
 * **PurpleAir API:** You must retrieve sensor data programmatically using your own API key.
-* **Census Geocoder API:** Accessed via the provided/required script to link sensor coordinates to Census geographies.
+* **Census Geocoder API:** Accessed via the required script (`generate_geocoding.py`) to link sensor coordinates to Census geographies.
 
 ### Provided on Canvas
 
 The following datasets are provided to ensure consistency across submissions. **Do not re-download** these independently:
 
-* AirNow reference-grade PM$_{2.5}$ data (Validation set).
+* AirNow reference-grade PM2.5 data (Validation set).
 * ACS 2019-2023 5-Year demographic estimates (Census Block Group level).
 
 ## 4. Project Structure and File Roles
@@ -70,19 +70,13 @@ cmu_18787_assignment1_starter/
 │   │   Implements quality control, Channel A/B validation,
 │   │   bias correction, timestamp handling, and sensor health checks
 │   │
-│   ├── database.py
-│   │   storage and data handling utilities (Postgres/Timescale)
-│   │
 │   ├── analytics.py
 │   │   Performs validation against AirNow monitors,
+│   │   data merging with Census demographics,
 │   │   population-weighted exposure calculations, and correlation analysis
 │   │
 │   └── generate_geocoding.py
 │       Script to query the Census Geocoder API and map sensors to Block Groups
-│
-├── sql/
-│   └── schema.sql
-│       Defines database schemas for the PostgreSQL/TimescaleDB pipeline
 │
 ├── <your AndrewID>_DA_Assignment1.ipynb
 │   The primary orchestration notebook.
@@ -105,8 +99,8 @@ You should not write all of your logic directly inside `<your AndrewID>_DA_Assig
 2. Use `<your AndrewID>_DA_Assignment1.ipynb` to:
 * Call those functions.
 * Show intermediate results.
+* Generate plots and tables.
 * Provide minimal narrative context.
-
 
 
 ## 6. API Keys and Configuration
@@ -117,17 +111,6 @@ You will need a PurpleAir API Read Key to retrieve sensor data. Create a `.env` 
 
 * **Do not** hard-code API keys inside scripts or notebooks.
 * The `.env` file will be used during grading to run your code.
-
-### Database Environment (Docker)
-
-A Docker configuration is provided to ensure a consistent PostgreSQL + TimescaleDB environment. You are expected to use this environment when implementing the database and SQL components.
-
-After connecting to the database, ensure you enable the extension:
-
-```sql
-CREATE EXTENSION IF NOT EXISTS timescaledb;
-
-```
 
 ## 7. Reproducibility Expectations
 
