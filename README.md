@@ -43,12 +43,7 @@ You will submit **two separate items**:
 ### Provided on Canvas
 
 The following datasets are provided to ensure consistency across submissions. **Do not re-download** these independently:
-
-<<<<<<< HEAD
 * AirNow reference-grade PM2.5 data (Validation set).
-=======
-* AirNow reference-grade PM2.5 data.
->>>>>>> c671232b8e274a54c3801ff73eea3895f45c847e
 * ACS 2019-2023 5-Year demographic estimates (Census Block Group level).
 
 ## 4. Project Structure and File Roles
