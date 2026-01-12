@@ -6,7 +6,7 @@
 
 ## 1. What You Are Building
 
-The goal of this assignment is to analyze PM$_{2.5}$ air quality in Los Angeles County using PurpleAir sensor data and to estimate population-weighted exposure using U.S. Census demographic information.
+The goal of this assignment is to analyze PM2.5 air quality in Los Angeles County using PurpleAir sensor data and to estimate population-weighted exposure using U.S. Census demographic information.
 
 You are required to:
 
@@ -44,7 +44,11 @@ You will submit **two separate items**:
 
 The following datasets are provided to ensure consistency across submissions. **Do not re-download** these independently:
 
+<<<<<<< HEAD
 * AirNow reference-grade PM2.5 data (Validation set).
+=======
+* AirNow reference-grade PM2.5 data.
+>>>>>>> c671232b8e274a54c3801ff73eea3895f45c847e
 * ACS 2019-2023 5-Year demographic estimates (Census Block Group level).
 
 ## 4. Project Structure and File Roles
