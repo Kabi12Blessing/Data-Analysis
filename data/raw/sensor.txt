@@ -1,11 +1,12 @@
-Region	Location Name	Sensor Index (ID)
-Central	DTLA (Fashion Dist)	90403
-Central	DTLA (Skid Row area)	246199
-Central	DTLA (Arts District)	94397
-Valley	Pasadena (Central)	256389
-Valley	Pasadena (South)	80807
-Valley	Pasadena (East)	268830
-Coast	Long Beach (Port)	263823
-Coast	Long Beach (North)	31533
-Coast	Long Beach (East)	157683
-EJ Focus	Compton	116773
+Region          Location Name             Sensor Index   Strategic Value
+-----------------------------------------------------------------------------------------
+Coast           Malibu (Pepperdine)       95147          Clean Coastal Baseline (West)
+Coast           Long Beach (North)        31533          Port Downwind 
+Coast           Gardena (South Bay)       109624         Industrial
+Central         DTLA (South Olive)        90403          Urban Canyon 
+Central         West Hollywood            1680           Urban Residential
+Central         South LA (Vermont Ave)    6220           Historic EJ Community
+Valley          Reseda                    1848           West Valley 
+Valley          Alhambra                  1852           San Gabriel Valley 
+Valley          Pasadena (South)          80807          Inland Transport Corridor
+Central         DTLA (Arts District)      94397          Freeway Proximity
