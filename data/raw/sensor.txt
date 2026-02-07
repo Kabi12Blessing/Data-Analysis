@@ -1,12 +1,10 @@
-Region          Location Name             Sensor Index   Strategic Value
------------------------------------------------------------------------------------------
-Coast           Malibu (Pepperdine)       95147          Clean Coastal Baseline (West)
-Coast           Long Beach (North)        31533          Port Downwind 
-Coast           Gardena (South Bay)       109624         Industrial
-Central         DTLA (South Olive)        90403          Urban Canyon 
-Central         West Hollywood            1680           Urban Residential
-Central         South LA (Vermont Ave)    6220           Historic EJ Community
-Valley          Reseda                    1848           West Valley 
-Valley          Alhambra                  1852           San Gabriel Valley 
-Valley          Pasadena (South)          80807          Inland Transport Corridor
-Central         DTLA (Arts District)      94397          Freeway Proximity
+Region      Location Name                   Sensor Index   Data Completeness   Strategic Justification
+====================================================================================================
+Valley      Reseda (West Valley)             1848           88.3%               Residential valley baseline; stable long-term operation
+Central     Pasadena / Glendale Area         36115          71.3%               Inland urban site; within 12 km of AirNow monitor (validation)
+Coast       Long Beach (North)               31533          98.7%               Port-adjacent coastal exposure; strong maritime influence
+Central     Pasadena (South)                 80807          91.7%               Inland transport corridor; residential exposure
+Central     West Hollywood                   1680           96.1%               Dense urban residential population
+Central     DTLA (Arts District)             94397          97.8%               Freeway proximity and urban canyon effects
+Valley      Alhambra (San Gabriel Valley)    1852           98.7%               Suburban inland transport and residential exposure
+Central     Burbank / Glendale               2713           87.6%               Freeway and traffic-influenced urban environment
